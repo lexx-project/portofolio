@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            color: #e5e7eb;
+            background: linear-gradient(270deg, #121216, #000000);
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            grid-template-areas:
+                'header'
+                'cardProfil'
+                'about'
+                'skills'
+                'projects'
+                'contact'
+                'footer';
+            padding-top: 70px;
+        }
+
+        header {
+            grid-area: header;
+            background-color: #0b0b0f;
+            color: #f8fafc;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e11d48;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 99;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5em;
+            font-family: "Archivo Black", sans-serif;
+            background: linear-gradient(to right, #e11d48, #ff9db2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-left: 30px;
+        }
+
+        @keyframes tes {
+            from {
+                background-size: 0% 2px;
+            }
+
+            to {
+                background-size: 100% 2px;
+            }
+        }
+
+        .navbar {
+            display: flex;
+            gap: 15px;
+        }
+
+
+        .navbar a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: inline-block;
+            background-image: linear-gradient(#e5e7eb, #e5e7eb);
+            background-position: left bottom;
+            background-repeat: no-repeat;
+            background-size: 0% 2px;
+        }
+
+        .navbar a:hover {
+            animation: tes 0.4s;
+            color: #ff9db2;
+        }
+
+        .about {
+            display: grid;
+            grid-area: about;
+            padding: 20px;
+            text-align: center;
+            background-color: #141418;
+            grid-template-areas:
+                'judulAbot'
+                'isiAbout';
+            width: 96%;
+            margin: auto;
+            border-radius: 20px;
+            border: 1px solid #23232a;
+        }
+
+        .about h2 {
+            grid-area: judulAbot;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .about p {
+            grid-area: isiAbout;
+            margin: 15px;
+            letter-spacing: 0.5px;
+            font-family: 'Times New Roman', Times, serif;
+            color: #cbd5e1;
+        }
+
+        .cardProfil {
+            grid-area: cardProfil;
+            display: grid;
+            place-items: center;
+            place-content: center;
+            grid-auto-rows: min-content;
+            margin: 40px auto;
+            width: 37%;
+            padding: 150px;
+            height: 350px;
+            border-radius: 20px;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto;
+            grid-template-areas:
+                'foto foto'
+                'judulCard judulCard'
+                'skill contact';
+            background: #121216;
+            border: 1px solid #23232a;
+        }
+
+        .cardProfil:hover {
+            transform: translateY(-8px) scale(1.03);
+            border: 2px solid #b8133f;
+            transition: all 0.3s ease-in-out;
+            border-radius: 20px;
+            box-shadow:
+                0 12px 24px rgba(0, 0, 0, 0.35),
+                0 0 16px rgba(225, 17, 72, 0.45);
+        }
+
+        .cardProfil img {
+            grid-area: foto;
+            width: 150px;
+            height: 150px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .cardProfil p {
+            grid-area: judulCard;
+            font-size: 1.2em;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #f1f5f9;
+        }
+
+        #skilll {
+            grid-area: skill;
+            text-decoration: none;
+            margin-top: 50px;
+            background-color: #e11d48;
+            padding: 10px;
+            border-radius: 5px;
+            color: #ffffff;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        #skilll:hover {
+            background-color: #fffbfc;
+            color: #000000;
+        }
+
+        #contactt {
+            grid-area: contact;
+            text-decoration: none;
+            margin-top: 50px;
+            background-color: #0b0b0f;
+            padding: 10px;
+            border-radius: 5px;
+            color: #e5e7eb;
+            transition: background-color 0.3s, color 0.3s;
+            border: 1px solid #23232a;
+        }
+
+        #contactt:hover {
+            background-color: #ffffff;
+            color: #0b0b0f;
+        }
+
+        .skills {
+            grid-area: skills;
+            padding: 20px;
+            display: grid;
+            text-align: center;
+            margin: 12px auto;
+            margin-bottom: 20px;
+            grid-template-areas:
+                'judulSkill'
+                'pSkill'
+                'isiSkill';
+            width: 90%;
+        }
+
+        .skills p {
+            grid-area: pSkill;
+            color: #cbd5e1;
+        }
+
+        .skills h2 {
+            grid-area: judulSkill;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .skills table {
+            grid-area: isiSkill;
+            width: 100%;
+            margin: 0 auto;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: #0f0f12;
+        }
+
+        .skills th {
+            padding: 15px;
+            background-color: #e11d48;
+            color: #ffffff;
+        }
+
+        .skills th,
+        .skills td {
+            border: 1px solid #2f2f35;
+        }
+
+        .skills td {
+            padding: 12px;
+        }
+
+        .projects {
+            grid-area: projects;
+            padding: 20px;
+            text-align: center;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .projects h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .projects>p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .project-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background-color: #141418;
+            border: 1px solid #23232a;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            font-size: 1.5em;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .project-card a {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #e11d48;
+            color: #ffffff;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .project-card a:hover {
+            background-color: #ffffff;
+            color: black;
+        }
+
+        .contact {
+            grid-area: contact;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact p {
+            margin-top: 20px;
+            color: #cbd5e1;
+        }
+
+        .cardSosmed {
+            display: flex;
+            justify-content: center;
+            flex-direction: row;
+        }
+
+        .cardSosmed img {
+            width: 70px;
+            margin-top: 20px;
+            margin: 5px;
+            border-radius: 12px;
+        }
+
+        .cardSosmed img:hover {
+            transform: translateY(-3px);
+            border: 1px solid #e11d48;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 15px rgba(225, 17, 72, 0.55);
+        }
+
+        footer {
+            grid-area: footer;
+            text-align: center;
+            padding: 15px;
+            background-color: #000000;
+            color: #e5e7eb;
+            border-top: 2px solid #e11d48;
+        }
+
+        @media (max-width: 992px) {
+            header {
+                gap: 10px;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .cardProfil {
+                width: 60%;
+                padding: 40px;
+                height: auto;
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    'foto'
+                    'judulCard'
+                    'skill'
+                    'contact';
+            }
+
+            .cardProfil p {
+                margin-top: 20px;
+            }
+
+            .skills table {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .navbar a {
+                padding: 8px 10px;
+            }
+
+            .cardProfil {
+                width: 90%;
+                padding: 20px;
+                height: auto;
+            }
+
+            .cardProfil img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .about,
+            .skills,
+            .projects,
+            .contact {
+                width: 95%;
+                padding: 15px;
+            }
+
+            .skills table {
+                font-size: 14px;
+            }
+
+            .cardSosmed img {
+                width: 54px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="#top" style="text-decoration: none;">
+            <h1>PORTOFOLIO</h1>
+        </a>
+        <nav class="navbar" id="navbar">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <section class="cardProfil" id="cardProfil">
+        <img src="https://upload.lexxganz.my.id/uploads/my.png" alt="">
+        <p>Software Engineer</p>
+        <a href="#skills" id="skilll">View Skills</a>
+        <a href="#contact" id="contactt">Contact Me</a>
+    </section>
+    <section class="about" id="about">
+        <h2>About Me</h2>
+        <p>My name is Lexy Evandra Putra Anggara, I am now studying at Sekolah IT, Kretek, Bantul, Yogyakarta. And
+            my Hobby Is coding, coding is fun. I have a strong passion for technology and problem-solving. I enjoy
+            learning new programming languages
+            and frameworks, and I'm always looking for opportunities to expand my skills. In my free time, I like to
+            explore new coding challenges, contribute to open-source projects, and read about the latest
+            advancements in the tech world. I believe that continuous learning is key to staying relevant in this
+            ever-evolving industry.
+        </p>
+    </section>
+    <section class="skills" id="skills">
+        <h2>My Skills</h2>
+        <p>Here are some of the skills I have:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Skill</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Programming Languages</td>
+                    <td>HTML, CSS, JavaScript, Python</td>
+                </tr>
+                <tr>
+                    <td>Frameworks/Libraries</td>
+                    <td>React, Node.js, Express.js</td>
+                </tr>
+                <tr>
+                    <td>Tools</td>
+                    <td>Git, VS Code, Android Studio</td>
+                </tr>
+                <tr>
+                    <td>AMIINNNN</td>
+                    <td>YA ROBBAL ALAMIN</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2>My Projects</h2>
+        <p>Here are some of the projects I have worked on:</p>
+        <div class="project-cards">
+            <div class="project-card">
+                <img src="https://upload.lexxganz.my.id/uploads/zephyre.png" alt="Streaming Anime">
+                <h3>Streaming Anime</h3>
+                <p>Anime streaming website, updated directly from otakudesu and without pop-up ads</p>
+                <a href="https://zephyre.my.id/" target="_blank">View Project</a>
+            </div>
+            <div class="project-card">
+                <img src="https://upload.lexxganz.my.id/uploads/webProduk.png" alt="Web Produk">
+                <h3>My Product (inactive) </h3>
+                <p>Website about the products I sell, but now it's closed because I'm focusing on school</p>
+                <a href="https://produk.lexxganz.my.id" target="_blank">View Project</a>
+            </div>
+            <div class="project-card">
+                <img src="https://upload.lexxganz.my.id/uploads/imgUploader.png" alt="Img Uploader">
+                <h3>Image Uploader</h3>
+                <p>Website for uploading images and turning them into direct-access URLs.</p>
+                <a href="https://upload.lexxganz.my.id" target="_blank">View Project</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Me</h2>
+        <p>You can reach me through the following:</p>
+        <div class="cardSosmed">
+            <a href="https://api.whatsapp.com/send/?phone=62882009391607&text&type=phone_number&app_absent=0"
+                target="_blank">
+                <img src="https://upload.lexxganz.my.id/uploads/wa.png" alt="WhatsApp">
+            </a>
+            <a href="https://www.instagram.com/lexycuy" target="_blank">
+                <img src="https://upload.lexxganz.my.id/uploads/ig.png" alt="instagram">
+            </a>
+        </div>
+    </section>
+    <footer>
+        <p>© 2025 My Portfolio</p>
+    </footer>
+</body>
+
+</html>
